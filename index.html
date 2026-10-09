@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A tiny ask 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Inter:wght@400;600&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2d3d8;--card:#fdf6f3;--ink:#1d1d1b;--mut:#6b6560;--acc:#d6452d;--grn:#b5dbb5;--line:#e6cdc9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:none){:root:not([data-theme="light"]){--bg:#1a1517;--card:#262022;--ink:#f5ece8;--mut:#a89c97;--acc:#ec6a52;--grn:#4d7a55;--line:#4a3d3f}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 25% 15%,#fde8ea,#f2d3d8 55%,#e2b9c1);color:var(--ink);font-family:Inter,Cairo,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:6px 14px;font-size:12px;letter-spacing:.14em;font-weight:600;margin-bottom:16px}
+.card{position:relative;background:var(--card);border-radius:28px;padding:28px 22px;box-shadow:0 10px 40px #0002;min-height:380px}
+.screen{display:none}.screen.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--mut);font-weight:600;text-transform:uppercase;margin:0 0 10px}
+h1,h2{font-family:Fraunces,Cairo,Georgia,serif;font-weight:600;margin:0 0 8px;line-height:1.1}
+h1{font-size:38px}h2{font-size:32px}
+em{color:var(--acc);font-style:italic}
+.sub{color:var(--mut);min-height:22px;margin:6px 0}
+svg.fl{width:150px;height:150px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+button{font:inherit;cursor:pointer;border:none;color:var(--ink)}
+.yes{flex:1;background:var(--grn);border-radius:16px;font-weight:700;font-size:22px;padding:16px;transition:padding .3s}
+.no{border:1px solid var(--line);background:transparent;border-radius:14px;padding:10px 16px;color:var(--acc);font-weight:600;transition:left .25s,top .25s;white-space:nowrap}
+.cnt{position:absolute;top:-12px;right:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--acc);font-weight:600}
+.cta{background:var(--acc);color:#fff;border-radius:14px;padding:15px 26px;font-weight:700;font-size:16px;margin-top:14px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.cta.g{background:var(--grn);color:var(--ink)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.12em;font-weight:600;margin:0 0 14px;color:var(--mut)}
+label{display:block;text-align:start;font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--mut);margin:12px 0 6px}
+input,select{width:100%;font:inherit;padding:13px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.chip{background:#b8dcb855;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:15px;font-weight:600}
+.chip.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+.letter{position:relative;background:#fffdfb;border-radius:18px;padding:22px 18px;text-align:start;font-family:Fraunces,Cairo,Georgia,serif;font-size:17px;line-height:1.6;margin-top:6px}
+.letter p{margin:0 0 10px}
+.det{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.det span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;background:#b8dcb855}
+.h{position:fixed;top:-30px;font-size:26px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.out{word-break:break-all;background:var(--bg);border-radius:12px;padding:12px;font-size:13px;text-align:start;margin-top:12px;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="badge" id="badge">🌸 A TINY ASK</div>
+<div class="card" id="card">
+
+<!-- creator -->
+<div class="screen" id="s-make" dir="rtl" style="font-family:Cairo,sans-serif">
+<p class="eyebrow" style="letter-spacing:0">اعمل رابطك الخاص</p>
+<h2>اطلب منها <em>بشياكة</em></h2>
+<label style="letter-spacing:0">اسم الشخص اللي هتسأله</label><input id="m-to" placeholder="مثلاً: سارة">
+<label style="letter-spacing:0">اسمك</label><input id="m-from" placeholder="مثلاً: مصطفى">
+<label style="letter-spacing:0">رقم واتساب بتاعك (اختياري) — الرد هيوصلك عليه</label><input id="m-ph" inputmode="tel" placeholder="201001234567" dir="ltr">
+<label style="letter-spacing:0">اللغة</label><select id="m-lang"><option value="ar">عربي</option><option value="en">English</option></select>
+<label style="letter-spacing:0">رابط الموقع بعد ما ترفعه (Netlify / GitHub Pages)</label><input id="m-base" placeholder="https://mysite.netlify.app" dir="ltr">
+<button class="cta" id="m-go" style="width:100%">اعمل الرابط ✨</button>
+<div id="m-res" style="display:none">
+<div class="out" id="m-link"></div>
+<div class="row"><button class="cta g" id="m-copy">نسخ الرابط</button><button class="cta" id="m-open">معاينة</button></div>
+</div>
+</div>
+
+<!-- ask -->
+<div class="screen" id="s-ask">
+<span class="cnt" id="cnt" style="display:none"></span>
+<p class="eyebrow" id="eb"></p>
+<h1 id="q"></h1>
+<p class="sub" id="sub"></p>
+<svg class="fl" viewBox="0 0 100 100" id="flower"></svg>
+<div class="row" id="row"><button class="yes" id="yes"></button><button class="no" id="no"></button></div>
+</div>
+
+<!-- yay -->
+<div class="screen" id="s-yay">
+<span class="pill" id="y-pill"></span>
+<h1 id="y-h"></h1>
+<svg class="fl" viewBox="0 0 100 100" id="flower2"></svg>
+<p class="sub" id="y-sub"></p>
+<button class="cta" id="y-go"></button>
+</div>
+
+<!-- plan -->
+<div class="screen" id="s-plan">
+<span class="pill" id="p-pill"></span>
+<h2 id="p-h"></h2>
+<div class="two">
+<div><label id="l-day"></label><input type="date" id="p-d"></div>
+<div><label id="l-time"></label><input type="time" id="p-t"></div>
+</div>
+<label style="text-align:center" id="l-plan"></label>
+<div class="chips" id="chips"></div>
+<button class="cta" id="p-go" disabled></button>
+</div>
+
+<!-- letter -->
+<div class="screen" id="s-letter">
+<span class="pill" id="t-pill"></span>
+<div class="det" id="det"></div>
+<div class="letter" id="letter"></div>
+<button class="cta" id="t-share"></button>
+</div>
+
+</div>
+</div>
+<script>
+const P=new URLSearchParams(location.search);
+const C={to:P.get('to')||'',from:P.get('from')||'',ph:(P.get('phone')||'').replace(/\D/g,''),lang:P.get('lang')==='en'?'en':'ar'};
+const T={
+en:{badge:'🌸 A TINY ASK',eb:'A tiny ask',q:'Will you go <em>out</em> with me?',yes:'YES',
+lines:['Catch No if you can.','Nice try — it dodged you.','Faster than romance.','Yes is blooming, hm? 🌸','So shy.'],
+no:['No','Sure?','Wait—','Last chance!','Nice try 😏'],dodge:n=>n+(n==1?' dodge':' dodges'),
+ypill:'DATE CONFIRMED',yh:'Yay — it\'s a <em>date.</em>',ysub:"Best decision you'll make all week.",ygo:"Now let's plan it →",
+ppill:"LET'S MAKE IT OFFICIAL",ph:'Pick the <em>day,</em> <em>time</em> & plan',day:'WHICH DAY?',time:'WHAT TIME?',plan:'THE PLAN',pgo:'Pick day, time & plan ✍️',seal:'Seal it with a letter 💌',
+plans:[['☕','Coffee','coffee'],['🎬','A movie','a movie'],['🍝','Dinner','dinner'],['🌳','Walk in the park','a walk in the park'],['🍸','Drinks','drinks'],['🎁','Surprise me','a surprise']],
+tpill:'A LITTLE LETTER FOR YOU',share:'Share the good news 🕊️',
+letter:(o)=>`<p>Dear ${o.to||'you'},</p><p>So… it's official. It's a date! 🕊️</p><p>Let's meet ${o.d} at ${o.t}, for ${o.p}.</p><p>I promise good vibes, terrible jokes, and my very best self.</p><p>I already can't stop smiling. See you there.</p><p>Yours (a little nervously),<br>— ${o.from||'Me'} 💌</p>`,
+msg:o=>`She/He said YES! 🎉 ${o.to||''} → ${o.d} at ${o.t}, ${o.p}.`,loc:'en-GB'},
+ar:{badge:'🌸 سؤال صغير',eb:'سؤال صغير',q:'تخرج <em>معايا؟</em>',yes:'أيوه',
+lines:['اِمسك «لا» لو تقدر.','حاولت… بس هربت منك.','أسرع من الرومانسية.','«أيوه» بتفتح، مش كده؟ 🌸','كسوف قوي.'],
+no:['لا','متأكد؟','استنى—','آخر فرصة!','حاول تاني 😏'],dodge:n=>n==1?'هروب واحد':n+' هروب',
+ypill:'الموعد اتأكد',yh:'يااي — <em>معاد</em> غرامي!',ysub:'أحسن قرار هتاخده الأسبوع ده.',ygo:'يلا نخطط ←',
+ppill:'نخليها رسمي',ph:'اختار <em>اليوم</em> والوقت والخطة',day:'أنهي يوم؟',time:'الساعة كام؟',plan:'الخطة',pgo:'اختار اليوم والوقت والخطة ✍️',seal:'اختمها بجواب 💌',
+plans:[['☕','قهوة','قهوة'],['🎬','فيلم','فيلم'],['🍝','عشا','عشا'],['🌳','مشوار في الحديقة','مشوار في الحديقة'],['🍸','مشروبات','مشروبات'],['🎁','فاجئني','مفاجأة']],
+tpill:'جواب صغير ليك',share:'شارك الخبر الحلو 🕊️',
+letter:(o)=>`<p>عزيزي ${o.to||'يا قلبي'}،</p><p>خلاص… بقت رسمي. معاد غرامي! 🕊️</p><p>نتقابل ${o.d} الساعة ${o.t}، عشان ${o.p}.</p><p>أوعدك بجو حلو، وقفشات وحشة، وأحسن نسخة مني.</p><p>أنا مش قادر أبطل ابتسام من دلوقتي. أشوفك هناك.</p><p>بتاعك (وأنا متوتر شوية)،<br>— ${o.from||'أنا'} 💌</p>`,
+msg:o=>`وافق! 🎉 ${o.to||''} ← ${o.d} الساعة ${o.t}، ${o.p}.`,loc:'ar-EG'}
+}[C.lang];
+const $=i=>document.getElementById(i);
+const flower='<g fill="#e8806a" fill-opacity=".35" stroke="#c8402a" stroke-width=".6"><ellipse cx="50" cy="28" rx="9" ry="20"/><ellipse cx="50" cy="28" rx="9" ry="20" transform="rotate(72 50 50)"/><ellipse cx="50" cy="28" rx="9" ry="20" transform="rotate(144 50 50)"/><ellipse cx="50" cy="28" rx="9" ry="20" transform="rotate(216 50 50)"/><ellipse cx="50" cy="28" rx="9" ry="20" transform="rotate(288 50 50)"/></g>';
+$('flower').innerHTML=flower;$('flower2').innerHTML=flower;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function hearts(n=36){const e=['💖','💚','💛','💙','💗','✨'];for(let i=0;i<n;i++){const h=document.createElement('div');h.className='h';h.textContent=e[i%e.length];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(2+Math.random()*2.5)+'s';h.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5500)}}
+
+/* ---------- creator ---------- */
+if(!C.to){
+  document.documentElement.dir='rtl';$('badge').textContent='🌸 صانع الدعوات';show('s-make');
+  let url='';
+  $('m-go').onclick=()=>{
+    const to=$('m-to').value.trim();if(!to){$('m-to').focus();return}
+    const q=new URLSearchParams({to,from:$('m-from').value.trim(),phone:$('m-ph').value.trim(),lang:$('m-lang').value});
+    const b=$('m-base').value.trim()||location.href.split('?')[0].split('#')[0];
+    url=b.split('?')[0]+'?'+q.toString();
+    $('m-link').textContent=url;$('m-res').style.display='block';
+  };
+  $('m-copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('m-copy').textContent='اتنسخ ✓'}catch(e){const r=document.createRange();r.selectNode($('m-link'));getSelection().removeAllRanges();getSelection().addRange(r)}};
+  $('m-open').onclick=()=>window.open(url,'_blank');
+} else {
+/* ---------- invite flow ---------- */
+  document.documentElement.lang=C.lang;
+  if(C.lang==='ar'){document.documentElement.dir='rtl';document.body.style.fontFamily='Cairo,sans-serif'}
+  $('badge').textContent=T.badge;$('eb').textContent=T.eb;$('q').innerHTML=T.q;$('yes').textContent=T.yes;$('no').textContent=T.no[0];
+  $('sub').textContent=T.lines[0];show('s-ask');
+  let n=0,placed=false;const no=$('no'),yes=$('yes'),card=$('card');
+  function dodge(e){
+    if(e){e.preventDefault();e.stopPropagation()}
+    n++;
+    const cr=card.getBoundingClientRect();
+    if(!placed){const r=no.getBoundingClientRect();no.style.position='absolute';no.style.left=(r.left-cr.left)+'px';no.style.top=(r.top-cr.top)+'px';placed=true;void no.offsetWidth}
+    const w=no.offsetWidth,h=no.offsetHeight;
+    no.style.left=Math.max(8,Math.random()*(cr.width-w-16))+'px';
+    no.style.top=Math.max(110,Math.random()*(cr.height-h-16))+'px';
+    no.textContent=T.no[Math.min(n,T.no.length-1)];
+    $('sub').textContent=T.lines[(n)%T.lines.length];
+    $('cnt').style.display='block';$('cnt').textContent=T.dodge(n);
+    yes.style.padding=(16+Math.min(n,10)*3)+'px';
+    if(navigator.vibrate)navigator.vibrate(20);
+  }
+  ['pointerenter','pointerdown','touchstart','click'].forEach(ev=>no.addEventListener(ev,dodge,{passive:false}));
+  yes.onclick=()=>{
+    $('badge').style.display='none';
+    $('y-pill').textContent=T.ypill;$('y-h').innerHTML=T.yh;$('y-sub').textContent=T.ysub;$('y-go').textContent=T.ygo;$('y-go').className='cta';
+    show('s-yay');hearts();
+  };
+  $('y-go').onclick=()=>{
+    $('p-pill').textContent=T.ppill;$('p-h').innerHTML=T.ph;$('l-day').textContent=T.day;$('l-time').textContent=T.time;$('l-plan').textContent=T.plan;$('p-go').textContent=T.pgo;
+    const d=new Date();$('p-d').min=d.toISOString().slice(0,10);
+    show('s-plan');
+  };
+  let plan=null;
+  T.plans.forEach((p,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=p[0]+' '+p[1];b.onclick=()=>{plan=i;[...$('chips').children].forEach((c,j)=>c.classList.toggle('sel',j===i));check()};$('chips').appendChild(b)});
+  function check(){const ok=$('p-d').value&&$('p-t').value&&plan!==null;$('p-go').disabled=!ok;$('p-go').textContent=ok?T.seal:T.pgo}
+  $('p-d').oninput=check;$('p-t').oninput=check;
+  let o={};
+  $('p-go').onclick=()=>{
+    const dt=new Date($('p-d').value+'T'+$('p-t').value);
+    o={to:C.to,from:C.from,d:dt.toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'short'}),t:dt.toLocaleTimeString(T.loc,{hour:'numeric',minute:'2-digit'}),p:T.plans[plan][2]};
+    $('t-pill').textContent=T.tpill;
+    $('det').innerHTML=`<span>📅 ${o.d}</span><span>⏰ ${o.t}</span><span>${T.plans[plan][0]} ${T.plans[plan][1]}</span>`;
+    $('letter').innerHTML=T.letter(o);$('t-share').textContent=T.share;
+    show('s-letter');hearts(24);
+  };
+  $('t-share').onclick=()=>{
+    const txt=T.msg(o);
+    window.open('https://wa.me/'+(C.ph||'')+'?text='+encodeURIComponent(txt),'_blank');
+  };
+}
+</script>
+</body>
+</html>
